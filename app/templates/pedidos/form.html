@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Formulario Pedido</h2>
+
+<form method="POST">
+    <div class="mb-3">
+        <label>Monto</label>
+        <input type="number" step="0.01" name="monto" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Cliente</label>
+        <select name="cliente_id" class="form-control" required>
+            {% for c in clientes %}
+            <option value="{{ c.id }}">{{ c.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Producto</label>
+        <select name="producto_id" class="form-control" required>
+            {% for p in productos %}
+            <option value="{{ p.id }}">{{ p.nombre }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button class="btn btn-success">Guardar</button>
+    <a href="/pedidos/" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
